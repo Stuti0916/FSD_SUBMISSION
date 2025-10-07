@@ -1,0 +1,57 @@
+/* Calculator.css - Pinteresty Pastel Aesthetic */
+
+.calculator {
+  background: linear-gradient(135deg, #f9f3f3, #fef6e4);
+  border-radius: 25px;
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  max-width: 320px;
+  margin: 3rem auto;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+}
+
+.display {
+  background: #ffffffcc;
+  border-radius: 15px;
+  padding: 1rem;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  box-shadow: inset 2px 2px 6px rgba(0,0,0,0.1);
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+}
+
+button {
+  background: #ffd6e8;
+  border: none;
+  padding: 1rem;
+  border-radius: 15px;
+  font-size: 1.2rem;
+  color: #333;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+  transform: translateY(-3px);
+  background-color: #ffb3c6;
+  cursor: pointer;
+}
+
+.operator {
+  background-color: #c8e7f2;
+}
+
+.clear {
+  background-color: #f2c6de;
+}
+
+.equals {
+  background-color: #c7f9cc;
+  grid-column: span 2;
+}
