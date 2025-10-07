@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume Upload</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-gradient-to-r from-gray-100 to-gray-200 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-md text-center">
+    <h1 class="text-2xl font-semibold mb-4 text-gray-800">Upload Your Resume</h1>
+    <p class="text-sm text-gray-500 mb-6">Only PDF files, Max size 2MB</p>
+
+    <form id="uploadForm" enctype="multipart/form-data" class="space-y-4">
+      <input type="file" name="resume" id="resume" 
+        accept="application/pdf"
+        class="block w-full text-sm text-gray-700 border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+
+      <button type="submit"
+        class="w-full py-2 px-4 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition">
+        Upload Resume
+      </button>
+    </form>
+
+    <div id="message" class="mt-4 text-sm"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById("uploadForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const res = await fetch("/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json();
+      message.textContent = data.message;
+      message.className = data.success 
+        ? "mt-4 text-green-600 font-medium" 
+        : "mt-4 text-red-600 font-medium";
+    });
+  </script>
+</body>
+</html>

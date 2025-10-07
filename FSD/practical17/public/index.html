@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tuition Admin Panel — Students</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <div class="branding">
+        <div class="logo">🎓</div>
+        <div>
+          <h1>Tuition Admin</h1>
+          <p>Manage student records with ease</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="panel-header">
+        <h2 id="form-title">Add Student</h2>
+        <div class="actions">
+          <input type="search" id="searchInput" placeholder="Search by name, email, phone, course…" />
+          <button class="btn outline" id="refreshBtn">Refresh</button>
+        </div>
+      </div>
+
+      <form id="studentForm" class="grid">
+        <input type="hidden" id="studentId" />
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" required minlength="2" maxlength="100" placeholder="John Doe" />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" required placeholder="john@example.com" />
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" required placeholder="+1 555 0100" />
+        </div>
+        <div class="field">
+          <label for="course">Course</label>
+          <input id="course" required placeholder="Mathematics" />
+        </div>
+        <div class="field checkbox">
+          <input type="checkbox" id="feesPaid" />
+          <label for="feesPaid">Fees Paid</label>
+        </div>
+        <div class="field full">
+          <label for="notes">Notes</label>
+          <textarea id="notes" rows="3" placeholder="Scholarship, needs extra attention on algebra…"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" type="submit" id="saveBtn">Save Student</button>
+          <button class="btn danger ghost" type="button" id="cancelEditBtn" style="display:none">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Students</h2>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Course</th>
+              <th>Fees</th>
+              <th>Joined</th>
+              <th style="width:140px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentsBody">
+            <tr><td colspan="7" class="muted">No records yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>Built with ❤️ using Express + MongoDB</p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

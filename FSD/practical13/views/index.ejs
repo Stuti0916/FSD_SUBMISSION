@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Income Calculator</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Income Tax Form</h1>
+    <form action="/calculate" method="POST" class="form-box">
+      <label for="income1">Income Source 1:</label>
+      <input type="text" name="income1" id="income1" placeholder="Enter amount" required>
+
+      <label for="income2">Income Source 2:</label>
+      <input type="text" name="income2" id="income2" placeholder="Enter amount" required>
+
+      <% if (error) { %>
+        <p class="error"><%= error %></p>
+      <% } %>
+
+      <button type="submit">Calculate Total</button>
+    </form>
+  </div>
+</body>
+</html>

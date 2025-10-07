@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vote Your Favorite</title>
+  <link rel="stylesheet" href="voting.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>What’s your favorite language?</h1>
+    <div class="poll">
+      <button onclick="vote('JavaScript')">
+        JavaScript <span id="js-votes">0</span>
+      </button>
+      <button onclick="vote('Python')">
+        Python <span id="python-votes">0</span>
+      </button>
+      <button onclick="vote('Java')">
+        Java <span id="java-votes">0</span>
+      </button>
+    </div>
+  </div>
+  <script src="voting.js"></script>
+</body>
+</html>

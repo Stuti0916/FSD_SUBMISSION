@@ -1,0 +1,86 @@
+.todo-container {
+  background-color: #ffffff;
+  padding: 2rem;
+  max-width: 400px;
+  margin: auto;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  margin-top: 4rem;
+  border: 2px solid #e3dffd;
+}
+
+.todo-container h1 {
+  font-size: 1.8rem;
+  color: #a66cff;
+  margin-bottom: 1.2rem;
+}
+
+.input-section {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.input-section input {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #d5aaff;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  background-color: #f7f0ff;
+}
+
+.input-section button {
+  background-color: #d5aaff;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.input-section button:hover {
+  background-color: #b38bff;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-item {
+  background-color: #e4d0ff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-item span {
+  font-size: 1rem;
+  color: #333;
+}
+
+.actions button {
+  margin-left: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.actions .edit:hover {
+  color: #00a8cc;
+}
+
+.actions .delete:hover {
+  color: #ff5e5e;
+}

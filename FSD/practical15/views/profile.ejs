@@ -1,0 +1,17 @@
+<%- include("layout", {
+  title: "Profile",
+  body: `
+<div class="text-center space-y-4">
+  <p class="text-lg">
+    <span class="font-semibold">Welcome,</span> ${user.name}
+  </p>
+  <p class="text-gray-600 text-sm">Login Time: ${user.loginTime}</p>
+  <a
+    href="/logout"
+    class="inline-block bg-red-500 text-white py-2 px-4 rounded-lg hover:bg-red-600 transition"
+  >
+    Logout
+  </a>
+</div>
+`
+} ) %>

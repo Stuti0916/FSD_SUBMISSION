@@ -1,0 +1,14 @@
+{
+  "name": "practical10-log-viewer",
+  "version": "1.0.0",
+  "main": "practical10.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node practical10.js",
+    "dev": "nodemon practical10.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "morgan": "^1.10.0"
+  }
+}

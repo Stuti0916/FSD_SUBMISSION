@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kid’s Fun Calculator</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Background -->
+  <div id="background"></div>
+
+  <!-- Calculator -->
+  <div class="calculator">
+    <h1> 🍭Kid’s Calculator🧁 </h1>
+
+    <!-- Display -->
+    <input type="text" id="display" readonly placeholder="0">
+
+    <!-- Buttons -->
+    <div class="buttons">
+      <button onclick="clearDisplay()" class="clear">C</button>
+      <button onclick="append('/')">÷</button>
+      <button onclick="append('*')">×</button>
+      <button onclick="append('-')">−</button>
+
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button onclick="append('+')">+</button>
+
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button onclick="calculate()" class="equal">=</button>
+
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button onclick="append('0')" class="zero">0</button>
+    </div>
+
+    <!-- Switch Background -->
+    <button id="switchBtn">Switch Background 🎬</button>
+  </div>
+
+  <script>
+    // Calculator Functions
+    function append(value) {
+      document.getElementById("display").value += value;
+    }
+
+    function clearDisplay() {
+      document.getElementById("display").value = "";
+    }
+
+    function calculate() {
+      try {
+        let expression = document.getElementById("display").value;
+        let result = eval(expression); // ⚠ safe here since only button inputs
+        document.getElementById("display").value = result;
+      } catch (e) {
+        document.getElementById("display").value = "Error";
+      }
+    }
+
+    // Background Switcher
+    const backgrounds = ["/videos/doremon.gif", "/videos/shinchan.gif"];
+    let current = 0;
+    const bg = document.getElementById("background");
+    const btn = document.getElementById("switchBtn");
+
+    function setBackground() {
+      bg.style.backgroundImage = `url('${backgrounds[current]}')`;
+    }
+
+    btn.addEventListener("click", () => {
+      current = (current + 1) % backgrounds.length;
+      setBackground();
+    });
+
+    setBackground();
+  </script>
+</body>
+</html>
